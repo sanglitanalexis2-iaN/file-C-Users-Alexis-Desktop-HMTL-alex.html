@@ -1,0 +1,481 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Christmas Greetings</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+
+    background: linear-gradient(
+        135deg,
+        #061b13,
+        #0b5135,
+        #123b2c,
+        #7b1424
+    );
+    background-size: 300% 300%;
+    animation: backgroundMove 5s ease infinite;
+}
+
+/* CHRISTMAS BACKGROUND */
+body::before {
+    content: "❄       ✨       ❄       ⭐       ❄";
+    position: fixed;
+    top: 10px;
+    left: 0;
+    width: 100%;
+    color: white;
+    font-size: 25px;
+    text-align: center;
+    letter-spacing: 15px;
+    pointer-events: none;
+    animation: sparkle 3s infinite alternate;
+}
+
+.snow {
+    position: fixed;
+    top: -20px;
+    color: white;
+    font-size: 20px;
+    pointer-events: none;
+    animation: snowfall 8s linear infinite;
+}
+
+.snow:nth-child(2) {
+    left: 15%;
+    animation-delay: 1s;
+}
+
+.snow:nth-child(3) {
+    left: 40%;
+    animation-delay: 3s;
+}
+
+.snow:nth-child(4) {
+    left: 65%;
+    animation-delay: 2s;
+}
+
+.snow:nth-child(5) {
+    left: 85%;
+    animation-delay: 4s;
+}
+
+.container {
+    width: 100%;
+    max-width: 450px;
+    padding: 30px 25px;
+
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(12px);
+
+    border: 3px solid #d4af37;
+    border-radius: 25px;
+    text-align: center;
+
+    box-shadow: 0 10px 35px rgba(0,0,0,0.4);
+
+    animation: appear 0.8s ease;
+    z-index: 2;
+}
+
+.christmas-decoration {
+    font-size: 25px;
+    text-align: center;
+    margin-bottom: 20px;
+    letter-spacing: 4px;
+    animation: sparkle 2s infinite alternate;
+}
+
+.cat {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #b51f35;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: #176b43;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #555;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+
+    border: 2px solid #c8dfce;
+    border-radius: 12px;
+
+    font-size: 15px;
+    font-family: Arial;
+    outline: none;
+}
+
+textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+input:focus, textarea:focus {
+    border-color: #b51f35;
+}
+
+button {
+    background: linear-gradient(45deg,
+        #b51f35, #176b43);
+
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    margin-top: 12px;
+
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.hidden {
+    display: none;
+}
+
+.message-card {
+    background: #f0fff4;
+    border: 2px dashed #c9a227;
+    padding: 20px;
+    border-radius: 18px;
+    margin: 20px 0;
+}
+
+.reply {
+    background: #f0fff4;
+    border-left: 4px solid #176b43;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 12px;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.reply strong {
+    color: #b51f35;
+}
+
+.footer {
+    margin-top: 25px;
+    color: #999;
+    font-size: 12px;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes sparkle {
+    from {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes backgroundMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FALLING SNOW -->
+<div class="snow">❄</div>
+<div class="snow">❄</div>
+<div class="snow">❄</div>
+<div class="snow">❄</div>
+<div class="snow">❄</div>
+
+<div class="container">
+
+    <div class="christmas-decoration">
+        🎄 ✨ 🎅 🎁 ❄️ ⭐ 🎄
+    </div>
+
+    <!-- SCREEN 1: NAME ENTRY -->
+    <div id="nameScreen">
+
+        <div class="cat">🎅</div>
+
+        <h1>Merry Christmas! 🎄</h1>
+
+        <p>
+            Welcome to my Christmas Greetings!
+        </p>
+
+        <p>
+            Before we start, may put your name in the box below?
+            🎁
+        </p>
+
+        <input
+            type="text"
+            id="userName"
+            placeholder="Enter your name here..."
+            maxlength="40"
+        >
+
+        <button onclick="continueWebsite()">
+            Continue 🎄
+        </button>
+
+    </div>
+
+
+    <!-- SCREEN 2: WELCOME -->
+    <div id="welcomeScreen" class="hidden">
+
+        <div class="cat">🎄🎅</div>
+
+        <h1 id="welcomeTitle"></h1>
+
+
+
+        <p>
+            I have a special Christmas message for you.
+            Are you ready? 🎁
+        </p>
+
+        <button onclick="openMessage()">
+            Open Greeting 💌
+        </button>
+
+    </div>
+
+
+    <!-- SCREEN 3: MESSAGE AND COMMENTS -->
+    <div id="messageScreen" class="hidden">
+
+        <div class="cat">🎅🎄🎁</div>
+
+        <h1>Merry Christmas! ❤️</h1>
+
+        <div class="message-card">
+
+            <h2 id="personalGreeting"></h2>
+
+            <p>
+                May this Christmas bring you happiness,
+                peace, love, and countless blessings.
+            </p>
+
+            <p>
+                May your home be filled with laughter,
+                your heart with joy, and your days
+                with beautiful memories.
+            </p>
+
+            <p>
+                Wishing you a Merry Christmas
+                and a Happy New Year! 🎄✨
+            </p>
+
+        </div>
+
+        <h2>💌 Leave a Christmas Message</h2>
+
+        <p>
+             You can share your Christmas wishes!
+             And type what you want to say! 🎁
+        </p>
+
+        <input
+            type="text"
+            id="visitorName"
+            placeholder="Enter your name..."
+            maxlength="40"
+        >
+
+        <textarea
+            id="visitorReply"
+            placeholder="Write your Christmas message..."
+            maxlength="500"
+        ></textarea>
+
+        <button onclick="sendReply()">
+            Send Message 🎁
+        </button>
+
+        <div id="replyList"></div>
+
+        <button onclick="goBack()">
+            ⬅ Go Back
+        </button>
+
+    </div>
+
+    <div class="footer">
+        Made it, Just for you!
+        <br>
+        🎄 Merry Christmas! 🎄
+    </div>
+
+</div>
+
+
+<script>
+
+// SAVE VISITOR NAME
+let savedName = "";
+
+// SCREEN 1: NAME ENTRY
+function continueWebsite() {
+
+    const name = document
+        .getElementById("userName")
+        .value.trim();
+
+    if (name === "") {
+        alert("Please enter your name first! 🎄");
+        return;
+    }
+
+    savedName = name;
+
+    document.getElementById("nameScreen")
+        .classList.add("hidden");
+
+    document.getElementById("welcomeScreen")
+        .classList.remove("hidden");
+
+    document.getElementById("welcomeTitle")
+        .textContent = "Hello, " + savedName + "! 🎅";
+}
+
+
+// SCREEN 2: OPEN GREETING
+function openMessage() {
+
+    document.getElementById("welcomeScreen")
+        .classList.add("hidden");
+
+    document.getElementById("messageScreen")
+        .classList.remove("hidden");
+
+    document.getElementById("personalGreeting")
+        .textContent = "Dear " + savedName + ", ❤️";
+}
+
+
+// SCREEN 3: SEND MESSAGE
+function sendReply() {
+
+    const nameInput =
+        document.getElementById("visitorName");
+
+    const replyInput =
+        document.getElementById("visitorReply");
+
+    const name = nameInput.value.trim();
+    const reply = replyInput.value.trim();
+
+    if (name === "" || reply === "") {
+        alert("Please enter your name and message!");
+        return;
+    }
+
+    const replyBox = document.createElement("div");
+    replyBox.className = "reply";
+
+    const nameText = document.createElement("strong");
+    nameText.textContent = "🎄 " + name;
+
+    const replyText = document.createElement("p");
+    replyText.textContent = reply;
+
+    replyBox.appendChild(nameText);
+    replyBox.appendChild(replyText);
+
+    document.getElementById("replyList")
+        .prepend(replyBox);
+
+    nameInput.value = "";
+    replyInput.value = "";
+
+    alert("Your Christmas message has been sent! 🎁");
+}
+
+
+// GO BACK TO WELCOME SCREEN
+function goBack() {
+
+    document.getElementById("messageScreen")
+        .classList.add("hidden");
+
+    document.getElementById("welcomeScreen")
+        .classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
